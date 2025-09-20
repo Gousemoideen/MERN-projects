@@ -1,0 +1,279 @@
+/* --- Google Font Imports (Updated) --- */
+@import url('https://fonts.googleapis.com/css2?family=Passions+Conflict&family=Poppins:wght@300;400;600;700&family=Walter+Turncoat&family=Permanent+Marker&family=Special+Elite&display=swap');
+
+/* --- FONT GUIDE ---
+- 'Permanent Marker': Used for main headings (h1, h2)
+- 'Walter Turncoat': Used for note titles (h3 inside .note-card)
+- 'Passions Conflict': Used for note content (p inside .note-card)
+- 'Special Elite': VINTAGE TYPEWRITER font for all other text (buttons, labels, etc.)
+*/
+
+/* --- CSS Reset --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* --- Main Body & Typography (NEW FONT) --- */
+/* --- Main Body & Typography (NEW FONT) --- */
+body {
+    font-family: 'Special Elite', monospace;
+    background-color: #FDF6E3;
+    background-image: url('/assets/background.jpg');
+    color: #4A403A;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+/* --- Animation --- */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* --- Main Container --- */
+.container {
+    width: 100%;
+    max-width: 800px;
+    background-color: #EAE0C8; /* A slightly darker beige for contrast */
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    animation: fadeIn 0.5s ease-out;
+    box-shadow: 0 0 8px 3px #36220b;
+}
+
+h1 {
+    font-family: 'Permanent Marker', cursive; /* OVERRIDE: Funky heading font */
+    font-size: 3.5rem;
+    font-weight: normal; 
+    text-align: center;
+    margin-bottom: 10px;
+    color: #8B4513; /* A rich, saddle brown */
+}
+
+h2 {
+    font-family: 'Permanent Marker', cursive; /* OVERRIDE: Funky heading font */
+    font-size: 1.5rem;
+    font-weight: 300;
+    text-align: center;
+    margin-bottom: 40px;
+    color: #6B5E51; /* Muted brown */
+}
+
+/* --- Forms (Login/Register & Notes) --- */
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 25px; /* Increased gap for new input style */
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+label {
+    margin-bottom: 10px; /* Increased margin */
+    font-weight: 600;
+    font-size: 1.1rem;
+}
+
+/* --- CREATIVE Input Field Design --- */
+input[type="text"],
+input[type="password"],
+textarea {
+    width: 100%;
+    padding: 10px 5px; /* Adjust padding for underline style */
+    border: none; /* Remove all borders */
+    border-bottom: 2px solid #bdae9c; /* Add an "ink line" at the bottom */
+    border-radius: 0; /* No rounded corners */
+    background-color: transparent; /* Make background invisible */
+    color: #4A403A;
+    font-family: 'Special Elite', monospace; /* Use typewriter font */
+    font-size: 1.2rem; /* Make text slightly larger */
+    transition: border-color 0.3s;
+}
+
+input[type="text"]:focus,
+input[type="password"]:focus,
+textarea:focus {
+    outline: none;
+    border-color: #8B4513; /* The "ink line" becomes darker on focus */
+}
+
+textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+/* --- CREATIVE Button Design --- */
+button {
+    padding: 18px;
+    border: 2px solid #8B4513; /* A strong border instead of background */
+    border-radius: 5px;
+    background-color: rgba(255, 251, 240, 0.6); /* Slightly transparent creamy background */
+    color: #65340d; /* Dark brown text */
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-transform: uppercase; /* STAMP-LIKE EFFECT */
+    letter-spacing: 1px; /* STAMP-LIKE EFFECT */
+    transition: all 0.3s ease;
+}
+
+button:hover {
+    background-color: #8B4513; /* Fill with color on hover */
+    color: white; /* Make text white on hover */
+    transform: translateY(-3px);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.auth-toggle {
+    text-align: center;
+    margin-top: 20px;
+}
+
+.auth-toggle a {
+    color: #8B4513;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+/* --- Header for Notes Page --- */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 40px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #D3C5AA;
+}
+
+.header h1, .header h2 {
+    margin-bottom: 0;
+    text-align: left;
+}
+
+/* --- Notes Display (NEW FONT STYLES) --- */
+#notes-container {
+    margin-top: 40px;
+    display: grid;
+    gap: 20px;
+}
+
+.note-card {
+    background-color: #FFFBF0;
+    padding: 20px;
+    border-radius: 8px;
+    border-left: 5px solid #D2B48C;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    transition: transform 0.3s, box-shadow 0.3s;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+.note-card:hover {
+    transform: scale(1.02);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+}
+
+.note-content h3 {
+    font-family: 'Walter Turncoat', cursive; /* OVERRIDE: Note Title Font */
+    font-size: 1.8rem;
+    margin-bottom: 15px;
+    color: #36220b;
+}
+
+.note-content p {
+    font-family: 'Passions Conflict', cursive; /* OVERRIDE: Note Content Font */
+    font-size: 2.2rem;
+    white-space: pre-wrap;
+    line-height: 1.2;
+    color: #5a4635;
+}
+
+.note-card button.delete-btn {
+    background: none;
+    border: none;
+    box-shadow: none;
+    color: #c9bbae;
+    font-size: 1.5rem;
+    cursor: pointer;
+    transition: color 0.3s;
+    padding: 5px;
+}
+
+.note-card button.delete-btn:hover {
+    color: #A52A2A;
+}
+
+/* --- Utility & Other Styles --- */
+.error-message {
+    color: #A52A2A;
+    background-color: rgba(165, 42, 42, 0.1);
+    padding: 10px;
+    border-radius: 5px;
+    text-align: center;
+    margin-top: 10px;
+    font-weight: 600;
+}
+
+.header-actions {
+    display: flex;
+    gap: 15px;
+}
+
+#create-note-btn {
+    border-color: #A08C6E;
+    color: #86745A;
+}
+#create-note-btn:hover {
+    background-color: #A08C6E;
+    color: white;
+}
+
+.note-creation {
+    overflow: hidden;
+    transition: max-height 0.5s ease-out, padding 0.5s ease-out;
+    max-height: 0;
+    padding: 0 0;
+}
+
+.note-creation.visible {
+    max-height: 500px;
+    padding: 40px 0;
+}
+
+.notes-section {
+    margin-top: 40px;
+}
+
+.empty-notes-message {
+    text-align: center;
+    font-size: 1.2rem;
+    color: #888;
+    padding: 50px 0;
+}
+
+#notes-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.note-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 200px;
+}
+
+.note-card .delete-btn {
+    align-self: flex-end;
+}
